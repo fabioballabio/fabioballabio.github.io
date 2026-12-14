@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="human (takes) in the loop">
+  <title>{% if page.title %}{{ page.title | escape }} — {% endif %}humanintheloop</title>
+  <style>
+    :root { color-scheme: light; --ink: #20231f; --muted: #656b63; --line: #dedfd9; --accent: #496751; --paper: #fbfaf6; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font-family: Georgia, 'Times New Roman', serif; line-height: 1.7; }
+    .wrap { max-width: 760px; margin: auto; padding: 0 28px; }
+    header { border-bottom: 1px solid var(--line); }
+    .masthead { display: flex; justify-content: space-between; align-items: center; gap: 20px; padding-top: 26px; padding-bottom: 26px; }
+    .brand { color: var(--ink); font: 700 1rem/1.2 system-ui, sans-serif; letter-spacing: -.04em; text-decoration: none; }
+    .nav { color: var(--muted); font: 500 .8rem/1.2 system-ui, sans-serif; letter-spacing: .08em; text-transform: uppercase; text-decoration: none; }
+    main { min-height: 65vh; padding-top: 80px; padding-bottom: 100px; }
+    h1, h2, h3 { line-height: 1.15; letter-spacing: -.035em; }
+    h1 { font-size: clamp(2.6rem, 8vw, 4.5rem); margin: 0 0 20px; }
+    h2 { font-size: 1.65rem; }
+    p, li { font-size: 1.12rem; }
+    a { color: var(--accent); text-underline-offset: .2em; }
+    .eyebrow, .date { color: var(--accent); font: 600 .72rem/1.4 system-ui, sans-serif; letter-spacing: .13em; text-transform: uppercase; }
+    .lead { max-width: 600px; color: var(--muted); font-size: clamp(1.25rem, 3vw, 1.6rem); }
+    .posts { margin-top: 90px; border-top: 1px solid var(--line); }
+    .section-label { margin: 26px 0 36px; color: var(--muted); font: 600 .72rem/1.4 system-ui, sans-serif; letter-spacing: .13em; text-transform: uppercase; }
+    .post-list { list-style: none; padding: 0; }
+    .post-list li { padding: 22px 0; border-bottom: 1px solid var(--line); }
+    .post-list a { display: block; margin-top: 8px; color: var(--ink); font-size: 1.55rem; text-decoration: none; }
+    .post-list a:hover, .nav:hover { color: var(--accent); }
+    .empty { color: var(--muted); }
+    article img { max-width: 100%; height: auto; }
+    article pre { overflow-x: auto; padding: 1rem; background: #efefe9; }
+    article blockquote { margin-left: 0; padding-left: 1.5rem; border-left: 2px solid var(--accent); color: var(--muted); }
+    footer { border-top: 1px solid var(--line); padding: 24px 0 36px; color: var(--muted); font: .8rem/1.5 system-ui, sans-serif; }
+    @media (max-width: 500px) { main { padding-top: 55px; } .posts { margin-top: 65px; } }
+  </style>
+</head>
+<body>
+  <header><div class="wrap masthead"><a class="brand" href="{{ '/' | relative_url }}">humanintheloop</a><a class="nav" href="{{ '/' | relative_url }}">Journal</a></div></header>
+  <main class="wrap">
+    {% if page.date %}<article><p class="date">{{ page.date | date: '%B %d, %Y' }}</p><h1>{{ page.title | escape }}</h1>{{ content }}</article>{% else %}{{ content }}{% endif %}
+  </main>
+  <footer><div class="wrap">humanintheloop · human (takes) in the loop</div></footer>
+</body>
+</html>
